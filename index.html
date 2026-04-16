@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon-Duet: Chronicles</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Menu -->
+  <div id="menu">
+    <h1>NEON-DUET: CHRONICLES</h1>
+    <div class="menu-section">
+      <h3>1. MODE</h3>
+      <button onclick="setMode('PvP')">PvP (2 Player)</button>
+      <button onclick="setMode('AI')">PvE (vs AI)</button>
+    </div>
+    <div id="difficulty-section" class="menu-section" style="display:none;">
+      <h3>2. DIFFICULTY</h3>
+      <button onclick="setDifficulty('Easy')">Easy</button>
+      <button onclick="setDifficulty('Normal')">Normal</button>
+      <button onclick="setDifficulty('Hard')">Hard</button>
+    </div>
+    <div id="level-section" class="menu-section" style="display:none;">
+      <h3>3. STAGE</h3>
+      <button onclick="startGame(0)">STAGE 1: TRAINING</button>
+      <button onclick="startGame(1)">STAGE 2: NEON CITY</button>
+      <button onclick="startGame(2)">STAGE 3: THE VOID</button>
+    </div>
+  </div>
+
+  <!-- In-game UI -->
+  <div id="game-ui" style="display:none;">
+    <div id="p1-hp-container" class="hp-container">
+      <div id="p1-hp" class="hp-bar"></div>
+    </div>
+    <div id="timer">60</div>
+    <div id="p2-hp-container" class="hp-container">
+      <div id="p2-hp" class="hp-bar"></div>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="game-over-screen">
+    <h1 id="winner-text">GAME OVER</h1>
+    <button onclick="location.reload()">BACK TO MENU</button>
+  </div>
+
+  <canvas id="game-canvas" style="display:none;"></canvas>
+
+  <script src="game.js"></script>
+</body>
+</html>
